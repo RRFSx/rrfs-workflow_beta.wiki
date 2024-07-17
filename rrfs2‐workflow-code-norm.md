@@ -1,0 +1,104 @@
+1. Adopt the [NCO standards](https://www.nco.ncep.noaa.gov/idsb/implementation_standards/ImplementationStandards.v11.0.0.pdf) from the starting point and comply with it as much as possible. The following rules are mostly based on the NCO standards. 
+   
+2. Think big. The workflow will include complicated DA logics, different domains/resolutions (such as CONUS vs NA, 3km vs 12km, etc), spinup and prod cycles, ensemble components, air quality components, RTMA applications, etc.
+3. The core of the workflow will only consider the NCO naming convention for all existing operational products (such as gfs grib2 files, etc). However, the workflow will provide link scripts to use hard or soft links to convert users' specific naming conventions to match the NCO standard.
+4. Reduce the Python library dependencies as much as possible for the workflow (excluding the scripts/ or ush/ part)
+5. It is recommended to use only BASH or Python for scripting.  
+Every script file (bash or python) should be set as executable and can run from the command line directly as `./myscript.sh` or "./myscript.py"   
+so add the following shebang to the first line of the script files:   
+`#!/usr/bin/env bash`      
+the above is preferred, but `#!/bin/bash` is also acceptable.        
+or      
+`#!/usr/bin/env python`      
+6. One can source other bash files to set relevant environment variables at the beginning of a J-job or ex-script
+7. Put these four lines in a shell script at the beginning:  
+```
+set -x
+export PS4='+ $SECONDS + '
+date
+```
+This is to return the number of seconds since the shell was started when running in debugging mode  
+    
+8. Use `source` instead of a dot for readability. (There is no difference between source and dot in BASH)  
+    
+9. The ending of a J-job should like this:
+```
+#
+#----------------------------------------
+# Execute the script.
+#----------------------------------------
+export pgmout="${DATA}/OUTPUT.${task_id}"
+$SCRIPTSrrfs/exrrfs_${task_id}.sh
+export err=$?; err_chk
+
+if [ -e "$pgmout" ]; then
+  cat $pgmout
+fi
+#
+#----------------------------------------
+# Remove the Temporary working directory
+#----------------------------------------
+cd ${DATAROOT}
+KEEPDATA_da=${KEEPDATA_da:-${KEEPDATA}}
+[[ "${KEEPDATA_da}" == "NO" ]] && rm -rf ${DATA}
+#
+date
+echo "JOB ${jobid:-} HAS COMPLETED NORMALLY!"
+exit 0
+```
+    
+10. It is preferred to use `[[` instead of `[`. `[[` is bash's extension to the `[` command. It has several enhancements that make it a better choice if you write scripts that targets bash.
+    
+11. Use `==` instead of `=` for string comparison. Double-quote strings to be compared. For example:
+`if [[ "${begin}" == "YES" ]]; then`
+    
+12. Enfore base-10 arithmetic operations to avoid unexpected errors when dealing with such as numbers "03" or "003":
+`if (( 10#${ENSMEM:-0} > 0 )); then`
+    
+13. use ${cpreq} to copy files/directories that are required for a job to function. In most situations, soft links work better for community users, so the following line is added in jobs/rocoto/launch.sh:  
+`export cpreq="ln -snf" #use soft link instead of copy for non-NCO experiments`
+
+14. All files under jobs/rocoto will NOT go into the NCO operation. It is used to do some tweaks, mimic ecflow job cards, and then provide flexibility for community users.
+    
+15. The following environmental variables should always be available for any tasks per the NCO standard:  
+`HOMErrfs, EXPDIR, CDATE, PDY, cyc, COMROOT, DATAROOT, VERSION, MACHINE, NET, RUN, TAG`   
+Examples for CDATE, PDY, cyc: (**NOTE: `cyc` is an exception and all in lower cases**)  
+```
+CDATE=2024052703
+PDY=20240527
+cyc=03
+```
+    
+16. All tasks have an input and output. 
+Input data should be under a directory defined by a COMIN variable. For example, COMINgfs provides IC/LBC grib2 files  
+Output data should be under a directory defined by a COMOUT variable. 
+
+17. The working directory should be defined by the ${DATA} variable. In NCO, a working directory will be removed immediately after a job is completed successfully. Community users can set `KEEPDATA=YES` to keep working directories.   
+In the rrfs2-workflow, users can further choose to keep data for individual tasks by setting such as `KEEPDATA_da=YES`.
+
+18. It is preferred to use all uppercases for exported environmental variables in config.* files. But there are a few exceptions mostly due to NCO practices.
+
+19. Use `-s` instead of `-f` to check if a file exists and is not size zero.
+    
+20. Catch and handle return code on all cases (Run executable, wgrib2, python, ush, script, utility...).
+
+21. Correctly label output information as `INFO`, `WARNING ` or `FATAL ERROR`.
+
+22. Use `${NDATE}` to find previous or future cycles/dates, only use `date` to output a format string
+
+23. A workflow calls a J-job, a J-job calls an ex-script, and an ex-script call scripts/executables under ush/exec respectively.
+
+24. Use nouns for task names, avoid verbs as much as possible.
+
+25. rrfs2-workflow adopts a config cascade and an environmental variable cascade so that one can optionally fine-tune settings for individual tasks.  
+For example:
+To get the walltime setting for a spinup forecast job, the workflow check the following variables in order:  
+`WALLTIME_FCST_SPINUP, WALLTIME_FCST, WALLTIME`   
+until a variable is defined.
+    
+26. rrfs2-workflow uses the powerful but at the same time intuitive python language to generate the rocoto workflow (and the ecflow, cylc workflow).
+
+
+
+
+
