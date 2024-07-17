@@ -11,7 +11,7 @@ the above is preferred, but `#!/bin/bash` is also acceptable.
 or      
 `#!/usr/bin/env python`      
 6. One can source other bash files to set relevant environment variables at the beginning of a J-job or ex-script
-7. Put these four lines in a shell script at the beginning:  
+7. Put these four lines in a J-job script at the beginning:  
 ```
 set -x
 export PS4='+ $SECONDS + '
@@ -47,7 +47,7 @@ echo "JOB ${jobid:-} HAS COMPLETED NORMALLY!"
 exit 0
 ```
     
-10. It is preferred to use `[[` instead of `[`. `[[` is bash's extension to the `[` command. It has several enhancements that make it a better choice if you write scripts that targets bash.
+10. It is preferred to use `[[` instead of `[`. `[[` is bash's extension to the `[` command. It has several enhancements that make it a better choice if you write scripts that target bash.
     
 11. Use `==` instead of `=` for string comparison. Double-quote strings to be compared. For example:
 `if [[ "${begin}" == "YES" ]]; then`
@@ -55,7 +55,7 @@ exit 0
 12. Enfore base-10 arithmetic operations to avoid unexpected errors when dealing with such as numbers "03" or "003":
 `if (( 10#${ENSMEM:-0} > 0 )); then`
     
-13. use ${cpreq} to copy files/directories that are required for a job to function. In most situations, soft links work better for community users, so the following line is added in jobs/rocoto/launch.sh:  
+13. use ${cpreq} to copy files/directories that are required for a job to function. In most situations, soft links work better for community users, so the following line is added in jobs/rocoto/launch.sh to tweak the cpreq command form community users:  
 `export cpreq="ln -snf" #use soft link instead of copy for non-NCO experiments`
 
 14. All files under jobs/rocoto will NOT go into the NCO operation. It is used to do some tweaks, mimic ecflow job cards, and then provide flexibility for community users.
