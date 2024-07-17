@@ -98,7 +98,8 @@ until a variable is defined.
     
 26. rrfs2-workflow uses the powerful but at the same time intuitive python language to generate the rocoto workflow (and the ecflow, cylc workflow).
 
-
+27. Use 2 spaces for indentation in Python and BASH scripts. Avoid using a TAB or 4 spaces.
+    
 
 
 
