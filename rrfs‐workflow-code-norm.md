@@ -100,6 +100,7 @@ until a variable is defined.
 
 27. Use 2 spaces for indentation in Python and BASH scripts. Avoid using a TAB or 4 spaces.
     
+28. In bash, double quotes and single quotes function differently while in Python there are no differences. 
 
 
 
