@@ -2,6 +2,6 @@
     
 [rrfs‐workflow code norm](rrfs‐workflow-code-norm)          
       
-[deploy a realtime run in Jet](https://github.com/rrfs2/rrfs-workflow/blob/main/docs/jet-rt.md)
+[deploy a realtime run in Jet](https://github.com/rrfs2/rrfs-workflow/blob/main/docs/jet_rt.md)
     
 [Handy Rocoto Tools](Handy-Rocoto-Tools)
