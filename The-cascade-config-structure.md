@@ -46,5 +46,5 @@ export LBC_LENGTH_HRS=$((LBC_LENGTH_HRS+6))
 ```
 
 ### config.realtime
-This file defines DEADLINE and STARTTIME for realtime runs based on rocoto
+This file defines DEADLINE and STARTTIME for rocoto-based realtime runs
 
