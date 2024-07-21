@@ -44,7 +44,6 @@ export LBC_INTERVAL_HRS="1"
 export LBC_LENGTH_HRS=${FCST_LENGTH_HRS:-"12"}
 export LBC_LENGTH_HRS=$((LBC_LENGTH_HRS+6))
 ```
-
 ### config.realtime
 This file defines DEADLINE and STARTTIME for rocoto-based realtime runs
 
