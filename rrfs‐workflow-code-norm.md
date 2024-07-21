@@ -102,5 +102,5 @@ until a variable is defined.
     
 28. In bash, double quotes and single quotes function differently while in Python there are no differences. 
 
-
+29. In config files, don't forget to add "export" for any variables required by the workflow.
 
