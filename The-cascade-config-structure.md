@@ -37,13 +37,23 @@ For resources configuration, this file defines
 on different machines
 
 ### config.${task_id}
-Define task specific settings, such as `config.lbc`:
+Define task specific settings, such as `config.clean`:
 ```
-export LBC_PREFIX="GFS"
-export LBC_OFFSET_HRS="6"
-export LBC_INTERVAL_HRS="1"
-export LBC_LENGTH_HRS=${FCST_LENGTH_HRS:-"12"}
-export LBC_LENGTH_HRS=$((LBC_LENGTH_HRS+6))
+export CLEAN_HRS_LOG="1440" #60 days
+#
+export CLEAN_HRS_UNGRIB="72"
+#
+export CLEAN_HRS_IC="72"
+export CLEAN_HRS_LBC="72"
+#
+export CLEAN_HRS_FCST="72"
+export CLEAN_HRS_FCST_HISTORY="24"
+export CLEAN_HRS_FCST_DIAG="24"
+export CLEAN_HRS_FCST_RESTART="24"
+#
+export CLEAN_HRS_DA="72"
+export CLEAN_HRS_ENSBE="72"
+export CLEAN_HRS_IODA="72"
 ```
 This file is optional. We only need this file if a task accumulates many setting options (e.g. 20+?) or needs complicated logic such as defining SDL/VDL DA parameters.
 
