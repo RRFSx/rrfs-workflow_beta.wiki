@@ -1,7 +1,7 @@
 ```
 bumploc/
    conus12km-401km11levels/
-   hrrrv53km-401km11levles/
+   hrrrv5-401km11levles/
 ```
 ```
 graphinfo/
