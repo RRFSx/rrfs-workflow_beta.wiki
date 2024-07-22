@@ -58,5 +58,5 @@ export CLEAN_HRS_IODA="72"
 This file is optional. We only need this file if a task accumulates many setting options (e.g. 20+?) or needs complicated logic such as defining SDL/VDL DA parameters.
 
 ### config.realtime
-This file defines DEADLINE and STARTTIME for rocoto-based realtime runs, not needed and does not affect NCO
+This file defines DEADLINE and STARTTIME for rocoto-based realtime runs, not needed by and does not affect NCO
 
