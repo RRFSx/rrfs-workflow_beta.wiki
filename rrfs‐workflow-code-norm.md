@@ -4,7 +4,7 @@
 3. The core of the workflow will only consider the NCO naming convention for all existing operational products (such as gfs grib2 files, etc). However, the workflow will provide link scripts to use hard or soft links to convert users' specific naming conventions to match the NCO standard.
 4. Reduce the Python library dependencies as much as possible for the workflow (excluding the scripts/ or ush/ part)
 5. It is recommended to use only BASH or Python for scripting.  
-Every script file (bash or python) should be set as executable and can run from the command line directly as `./myscript.sh` or "./myscript.py"   
+Every script file (bash or python) should be set as executable and can run from the command line directly as `./myscript.sh` or `./myscript.py`   
 so add the following shebang to the first line of the script files:   
 `#!/usr/bin/env bash`      
 the above is preferred, but `#!/bin/bash` is also acceptable.        
