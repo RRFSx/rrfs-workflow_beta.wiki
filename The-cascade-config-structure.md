@@ -2,13 +2,14 @@
 Use a cascade structure to separate concerns so that a task/job only defines required environmental variables in runtime
 
 ### config.* file sourcing order in runtime
-`   [config.pre] --> config.${MACHINE} -> config.base -> config.${task_id}`
+`   [config.pre] --> config.${MACHINE} -> config.base -> [config.${task_id}]`
 
 ### resources/config.* file sourcing order in setup_xml.py
 `   [config.pre] --> config.${MACHINE} -> config.base -> [config.realtime if it is a realtime run]`   
 **NOTE**:  
-1. resources config files are only visible in the workflow setup process and are not needed in runtime
-2. task-specific resource settings are through variable cascade in resources/config.base. For example, we define `WALLTIME` for all tasks first. If we want to set a different WALLTIME for spinup `fcst`, we can add a variable `WALLTIME_FCST_SPINUP` in config/resources/config.base. `setup_xml.py` has a function called `get_cascade_env` to get the correct environmental setting in a reverse cascade way. Examples:   
+1. [] means optional
+2. resources config files are only visible in the workflow setup process and are not needed in runtime
+3. task-specific resource settings are through variable cascade in resources/config.base. For example, we define `WALLTIME` for all tasks first. If we want to set a different WALLTIME for spinup `fcst`, we can add a variable `WALLTIME_FCST_SPINUP` in config/resources/config.base. `setup_xml.py` has a function called `get_cascade_env` to get the correct environmental setting in a reverse cascade way. Examples:   
 ```
 export NODES=${NODES:-"<nodes>1:ppn=1</nodes>"} #the NODES variable has to include the tag <nodes> or <cores>
 ........
