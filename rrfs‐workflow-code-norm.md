@@ -104,3 +104,12 @@ until a variable is defined.
 
 29. In config files, don't forget to add "export" for any variables required by the workflow.
 
+30. To be safe, put a space before and after any operators in BASH:
+```
+FHRin=$((10#${FHR}+10#${offset}) # This is wrong, but may not be easy to debug
+FHRin=$(( 10#${FHR} + 10#${offset} )) #If we put spaces before and after operators, it will help reduce bugs
+```
+```
+if [[ "${TYPE}"=="IC" ]] || [[ "${TYPE}"=="ic" ]]; then  # Similarly, this is wrong
+if [[ "${TYPE}" == "IC" ]] || [[ "${TYPE}" == "ic" ]]; then  # this is correct
+```
