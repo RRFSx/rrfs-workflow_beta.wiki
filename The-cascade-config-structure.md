@@ -28,7 +28,7 @@ export WALLTIME_FCST=${WALLTIME_FCST:-"00:50:00"}
 They can be found in ${HOMErrfs}/workflow. `setup_exp.py` will copy them to config.pre under ${EXPDIR}
     
 ### config.base
-Most workflow settings go into this file
+Most system settings go into this file
 
 ### config.${MACHINE}
 Define machine-dependent settings, such as `COMINgfs`, `COMINrap`, etc.  
@@ -45,6 +45,8 @@ export LBC_INTERVAL_HRS="1"
 export LBC_LENGTH_HRS=${FCST_LENGTH_HRS:-"12"}
 export LBC_LENGTH_HRS=$((LBC_LENGTH_HRS+6))
 ```
+This file is optional. We only need this file if a task accumulates many setting options (e.g. 20+?) or needs complicated logic such as defining SDL/VDL DA parameters.
+
 ### config.realtime
 This file defines DEADLINE and STARTTIME for rocoto-based realtime runs
 
