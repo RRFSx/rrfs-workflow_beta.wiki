@@ -9,3 +9,5 @@
 [fix/ directory structure](fix-directory-structure)
 
 [the cascade config structure](The-cascade-config-structure)
+
+[fix file management policy](fix-file-management-policy)
