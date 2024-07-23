@@ -112,4 +112,5 @@ FHRin=$(( 10#${FHR} + 10#${offset} )) #If we put spaces before and after operato
 ```
 if [[ "${TYPE}"=="IC" ]] || [[ "${TYPE}"=="ic" ]]; then  # Similarly, this is wrong
 if [[ "${TYPE}" == "IC" ]] || [[ "${TYPE}" == "ic" ]]; then  # this is correct
-```
+```   
+31. `export WALLTIME_UPP=${WALLTIME_UPP:"00:50:00"}` # this is wrong. Be sure to have `:-` instead of `:` only
