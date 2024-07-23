@@ -6,6 +6,6 @@
     
 [Handy Rocoto Tools](Handy-Rocoto-Tools)
 
-[fix/ files](fix-files)
+[fix/ directory structure](fix-directory-structure)
 
 [the cascade config structure](The-cascade-config-structure)
