@@ -115,5 +115,5 @@ if [[ "${TYPE}" == "IC" ]] || [[ "${TYPE}" == "ic" ]]; then  # this is correct
 ```   
 31. `export WALLTIME_UPP=${WALLTIME_UPP:"00:50:00"}` # this is wrong. Be sure to have `:-` instead of `:` only
     
-32. In bash scripts, a variable whose name starts with upper cases is assumed to be exported to subshell while all lower cases mean a temporary variable that is only visible to the the script defining it.
+32. In scripts or config files, except for a few exceptions, a variable whose name starts with upper cases is assumed to be exported to subshell while all lower cases mean a temporary variable that is only visible to the the script defining it.
 
