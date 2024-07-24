@@ -117,3 +117,4 @@ if [[ "${TYPE}" == "IC" ]] || [[ "${TYPE}" == "ic" ]]; then  # this is correct
     
 32. Use `${var}` to reference a variable instead of `$var`. This is more robust and avoids situations where `$var` may cause troubles.
 
+33. Watch out that Python f-string uses `{var}` to reference a variable while BASH uses `${var}` to reference a variable.
