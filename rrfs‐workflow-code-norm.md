@@ -118,3 +118,14 @@ if [[ "${TYPE}" == "IC" ]] || [[ "${TYPE}" == "ic" ]]; then  # this is correct
 32. Use `${var}` to reference a variable instead of `$var`. This is more robust and avoids situations where `$var` may cause troubles.
 
 33. Watch out that Python f-string uses `{var}` to reference a variable while BASH uses `${var}` to reference a variable.
+    
+34. In Bash, use the double parentheses `(( ))` instead of `[[ ]]`` for arithmetic operations and comparisons. The former is more intuitive and less error-prone. For example, use `if (( 10#$num1 > 10#$num2 )); then`, avoid `if [[ "${num1}" -gt "${num2}" ]]; then`.    
+More examples about `(( ))`:  
+```
+if (( 10#$num1 == 10#$num3 && 10$num1 < 10$num2 )); then
+if (( 10#$num1 != 10#$num2 )); then
+if (( 10#$num1 > 10#num2 )); then
+if (( 10#$num1 < 10#num2 )); then
+if (( 10#$num1 >= 10#num2 )); then
+```
+
