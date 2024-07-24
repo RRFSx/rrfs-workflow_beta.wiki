@@ -74,7 +74,7 @@ Input data should be under a directory defined by a `COMIN` variable. For exampl
 Output data should be under a directory defined by a `COMOUT` variable. 
 
 17. The working directory should be defined by the ${DATA} variable. In NCO, a working directory will be removed immediately after a job is completed successfully. Community users can set `KEEPDATA=YES` to keep working directories.   
-In the rrfs2-workflow, users can further choose to keep data for individual tasks by setting such as `KEEPDATA_da=YES`.
+In the rrfs-workflow, users can further choose to keep data for individual tasks by setting such as `KEEPDATA_da=YES`.
 
 18. It is preferred to use all uppercases for exported environmental variables in config.* files. But there are a few exceptions mostly due to NCO practices.
 
@@ -90,13 +90,13 @@ In the rrfs2-workflow, users can further choose to keep data for individual task
 
 24. Use nouns for task names, avoid verbs as much as possible.
 
-25. rrfs2-workflow adopts a config cascade and an environmental variable cascade so that one can optionally fine-tune settings for individual tasks.  
+25. rrfs-workflow adopts a config cascade and an environmental variable cascade so that one can optionally fine-tune settings for individual tasks.  
 For example:
 To get the walltime setting for a spinup forecast job, the workflow check the following variables in order:  
 `WALLTIME_FCST_SPINUP, WALLTIME_FCST, WALLTIME`   
 until a variable is defined.
     
-26. rrfs2-workflow uses the powerful but at the same time intuitive python language to generate the rocoto workflow (and the ecflow, cylc workflow).
+26. rrfs-workflow uses the powerful but at the same time intuitive python language to generate the rocoto workflow (and the ecflow, cylc workflow).
 
 27. Use 2 spaces for indentation in Python and BASH scripts. Avoid using a TAB or 4 spaces.
     
