@@ -56,7 +56,7 @@ exit 0
 `if (( 10#${ENSMEM:-0} > 0 )); then`
     
 13. use ${cpreq} to copy files/directories that are required for a job to function. In most situations, soft links work better for community users, so the following line is added in jobs/rocoto/launch.sh to tweak the cpreq command form community users:  
-`export cpreq="ln -snf" #use soft link instead of copy for non-NCO experiments`
+`export cpreq="ln -snf" #use a soft link instead of copy for non-NCO experiments`
 
 14. All files under jobs/rocoto will NOT go into the NCO operation. It is used to do some tweaks, mimic ecflow job cards, and then provide flexibility for community users.
     
@@ -76,7 +76,7 @@ Output data should be under a directory defined by a `COMOUT` variable.
 17. The working directory should be defined by the ${DATA} variable. In NCO, a working directory will be removed immediately after a job is completed successfully. Community users can set `KEEPDATA=YES` to keep working directories.   
 In the rrfs-workflow, users can further choose to keep data for individual tasks by setting such as `KEEPDATA_da=YES`.
 
-18. It is preferred to use all uppercases to lead the names of exported environmental variables in config.* files and scripts (such as `LBC_OFFSET_HRS`, `COMINgfs`, etc). But there are a few exceptions mostly due to NCO practices (such as `cyc`). A variable in all lower cases is normally assumed not to go to sub-shells.
+18. In scripts or config files, except for a few exceptions due to NCO practices (such as `cyc`), a variable whose name starts with upper cases is assumed to be exported to a subshell (such as `LBC_OFFSET_HRS`, `COMINgfs`, etc) while all lower cases mean a temporary variable that is only visible to the script defining it and will not go into sub-shells
 
 19. Use `-s` instead of `-f` to check if a file exists and is not size zero.
     
@@ -86,23 +86,23 @@ In the rrfs-workflow, users can further choose to keep data for individual tasks
 
 22. Use `${NDATE}` to find previous or future cycles/dates, only use `date` to output a format string
 
-23. A workflow calls a J-job, a J-job calls an ex-script, and an ex-script call scripts/executables under ush/exec respectively.
+23. A workflow calls a J-job, a J-job calls an ex-script, and an ex-script calls scripts/executables under ush/exec respectively.
 
-**24. Use nouns for task names, avoid verbs as much as possible.**
+**24. Use nouns for task names, and avoid verbs as much as possible.**
 
 25. rrfs-workflow adopts a config cascade and an environmental variable cascade so that one can optionally fine-tune settings for individual tasks.  
 For example:
-To get the walltime setting for a spinup forecast job, the workflow check the following variables in order:  
+To get the walltime setting for a spinup forecast job, the workflow checks the following variables in this order:  
 `WALLTIME_FCST_SPINUP, WALLTIME_FCST, WALLTIME`   
-until a variable is defined.
+until a variable is defined. Check [this link](https://github.com/rrfs2/rrfs-workflow/wiki/The-cascade-config-structure) for more information.
     
-26. rrfs-workflow uses the powerful but at the same time intuitive python language to generate the rocoto workflow (and the ecflow, cylc workflow).
+26. rrfs-workflow uses the powerful but at the same time intuitive Python language to generate the rocoto workflow (and the ecflow, cylc workflow) directly.
 
 27. Use 2 spaces for indentation in Python and BASH scripts. Avoid using a TAB or 4 spaces.
     
 28. In bash, double quotes and single quotes function differently while in Python there are no differences. 
 
-29. In config files, don't forget to add "export" for any variables required by the workflow.
+29. In config files, don't forget to add "export" for any variables that will be exported to sub-shells.
 
 30. To be safe, put a space before and after any operators in BASH:
 ```
@@ -113,9 +113,7 @@ FHRin=$(( 10#${FHR} + 10#${offset} )) #If we put spaces before and after operato
 if [[ "${TYPE}"=="IC" ]] || [[ "${TYPE}"=="ic" ]]; then  # Similarly, this is wrong
 if [[ "${TYPE}" == "IC" ]] || [[ "${TYPE}" == "ic" ]]; then  # this is correct
 ```   
-31. `export WALLTIME_UPP=${WALLTIME_UPP:"00:50:00"}` # this is wrong. Be sure to have `:-` instead of `:` only
+31. `export WALLTIME_UPP=${WALLTIME_UPP:"00:50:00"}` # this is wrong. Be sure to have `:-` instead of `:` only. This is a common mistake.
     
-32. In scripts or config files, except for a few exceptions, a variable whose name starts with upper cases is assumed to be exported to subshell while all lower cases mean a temporary variable that is only visible to the the script defining it.
-
-33. Use ${var} to reference a variable. This is more robust and avoids situations where $var may cause problems.
+32. Use `${var}` to reference a variable instead of `$var`. This is more robust and avoids situations where `$var` may cause troubles.
 
