@@ -76,7 +76,7 @@ Output data should be under a directory defined by a `COMOUT` variable.
 17. The working directory should be defined by the ${DATA} variable. In NCO, a working directory will be removed immediately after a job is completed successfully. Community users can set `KEEPDATA=YES` to keep working directories.   
 In the rrfs-workflow, users can further choose to keep data for individual tasks by setting such as `KEEPDATA_da=YES`.
 
-18. It is preferred to use all uppercases for exported environmental variables in config.* files. But there are a few exceptions mostly due to NCO practices.
+18. It is preferred to use all uppercases to lead the names of exported environmental variables in config.* files and scripts (such as `LBC_OFFSET_HRS`, `COMINgfs`, etc). But there are a few exceptions mostly due to NCO practices (such as `cyc`). A variable in all lower cases is normally assumed not to go to sub-shells.
 
 19. Use `-s` instead of `-f` to check if a file exists and is not size zero.
     
