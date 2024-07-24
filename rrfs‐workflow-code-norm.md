@@ -130,5 +130,5 @@ if (( 10#$num1 >= 10#num2 )); then
 ```
 
 35.  
-`if [[ -z ${cycles} ]]; then`  # this is not right. 
+`if [[ -z ${cycles} ]]; then`  # this is not right.             
 `if [[ -z "${cycles}" ]]; then`  # this is correct
