@@ -19,9 +19,9 @@ date
 ```
 This is to return the number of seconds since the shell was started when running in debugging mode  
     
-8. Use `source` instead of a dot for readability. (There is no difference between source and dot in BASH)  
+8. Use `source` instead of a dot for better readability. (There is no difference between source and dot in BASH)  
     
-9. The ending of a J-job should like this:
+9. The ending of a J-job should be like this:
 ```
 #
 #----------------------------------------
