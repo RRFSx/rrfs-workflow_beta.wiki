@@ -88,7 +88,7 @@ In the rrfs-workflow, users can further choose to keep data for individual tasks
 
 23. A workflow calls a J-job, a J-job calls an ex-script, and an ex-script call scripts/executables under ush/exec respectively.
 
-24. Use nouns for task names, avoid verbs as much as possible.
+**24. Use nouns for task names, avoid verbs as much as possible.**
 
 25. rrfs-workflow adopts a config cascade and an environmental variable cascade so that one can optionally fine-tune settings for individual tasks.  
 For example:
