@@ -4,7 +4,7 @@
       
 [deploy a realtime run in Jet](https://github.com/rrfs2/rrfs-workflow/wiki/deploy-a-Jet-realtime-run-in-Jet)
     
-[Handy Rocoto Tools](Handy-Rocoto-Tools)
+[Handy Rocoto Tools](https://github.com/rrfs2/qrocoto/wiki/qrocoto)
 
 [fix/ directory structure](fix-directory-structure)
 
