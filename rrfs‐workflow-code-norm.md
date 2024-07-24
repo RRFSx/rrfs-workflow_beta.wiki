@@ -117,3 +117,5 @@ if [[ "${TYPE}" == "IC" ]] || [[ "${TYPE}" == "ic" ]]; then  # this is correct
     
 32. In scripts or config files, except for a few exceptions, a variable whose name starts with upper cases is assumed to be exported to subshell while all lower cases mean a temporary variable that is only visible to the the script defining it.
 
+33. Use ${var} to reference a variable. This is more robust and avoids situations where $var may cause problems.
+
