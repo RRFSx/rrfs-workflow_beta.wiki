@@ -5,9 +5,9 @@ Any text fix files (less than 1.5MB) will be tracked by git, just like script/co
 
 Any binary or large text file will be tracked through a link (not the file content itself).   
 Binary/large files themselves are stored at a fixed location (**FIX_RRFS2**/) and available on Jet, Hera, Orion, WCOSS in a similar setting.
-Synchronization from Jet to other HPCs may be done every week automatcially (or on-demand)
+Synchronization from Jet to other HPCs may be done every week automatically (or on demand)
 
-FIX_RRFS Locations at differnt HPCs:   
+FIX_RRFS Locations at different HPCs:   
 * **Jet**: /lfs5/BMC/nrtrr/FIX_RRFS2  
 * **Hera**: /scratch2/BMC/rtrr/FIX_RRFS2  
 * **Orion**: /work/noaa/rtrr/FIX_RRFS2
