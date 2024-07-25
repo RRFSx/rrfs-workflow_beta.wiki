@@ -11,3 +11,5 @@
 [the cascade config structure](The-cascade-config-structure)
 
 [fix file management policy](fix-file-management-policy)
+
+[workflow variables explained and exp.setup](workflow-variables-explained-and-exp.setup)
