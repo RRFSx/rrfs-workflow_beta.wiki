@@ -9,6 +9,7 @@ This file is NOT to customize exp settings. It is to facilitate the setup of an 
 
 #### 3.2 NCO variables relevant to our non-NCO users:  
 We try to understand these variables from our perspective. Correct us if not right  
+    
 `NET`: different domain, grid configurations of a model, such as conus12km, conus3km, rrfs_a, rrfs_b, etc. `NET` is fixed but we have a few choices when setting up an experiment    
     
 `RUN`: the top-level components of a system, for example, for GFS, `RUN` can be `gfs`, `gdas`, `enkfgdas`, `ocean`, etc. For RRFS, we may have `rrfs`, `rdas`, `enkfrdas`, `refs`, etc. This is set automatically in runtime, users don't configure it.    
