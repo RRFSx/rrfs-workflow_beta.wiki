@@ -1,0 +1,36 @@
+**All configurations should be set in `config.*` files under `config/`**    
+**The word `community` on this page refers to anyone outside the NCO production machine, including anyone running experiments on NOAA RDHPCS.**
+
+### 1. exp.setup
+This file is NOT to customize exp settings. It is to facilitate the setup of an experiment. It helps users create an EXPDIR following the same set of standards and smartly set CYCLEDEFs based on whether it is real-time or retro-run. Users may skip the `setup_exp.py` step if they want to manually edit an exp.setup file but this is not recommended.
+
+### 3. Standard variables
+#### 3.1 The [NCO standards](https://www.nco.ncep.noaa.gov/idsb/implementation_standards/ImplementationStandards.v11.0.0.pdf) has defined a set of variables. We should not change the meaning and usage of these variables and should not create new variables for anything covered by the NCO standard variables.
+
+#### 3.2 NCO variables relevant to our non-NCO users:  
+We try to understand these variables from our perspective. Correct us if not right  
+`NET`: different domain, grid configurations of a model, such as conus12km, conus3km, rrfs_a, rrfs_b, etc. `NET` is fixed but we have a few choices when setting up an experiment    
+`RUN`: the top-level components of a system, for example, for GFS, `RUN` can be `gfs`, `gdas`, `enkfgdas`, `ocean`, etc. For RRFS, we may have `rrfs`, `rdas`, `enkfrdas`, `refs`, etc. This is set automatically in runtime, users don't configure it.    
+`PDY`: present day in `YYYYMMDD` format   
+`cyc`: cycle time in GMT hours, formatted `HH`   
+`DATAROOT`: Directory containing the working directory, typically `$OPSROOT/tmp` in production. This is usually set to the `stmp` directory in the community (non-nco) configuration.    
+`DATA`: Location of the job working directory, typically `$DATAROOT/$jobid`. In the community configuration, `DATA` can be tweaked to other forms through `jobs/rocoto/launch.sh`. But in J-job and ex-scripts, we should use this variable to access the current working directory for a task in runtime.   
+`HOMErrfs`, `USHrrfs`, `EXECrrfs`, `PARMrrfs`, `SCRIPTSrrfs`, `FIXrrfs`: locations of the model directories   
+`COMROOT`: com root directory for input/output data for the rrfs system.   
+`COMIN`: com directory for the current model's input data, typically, `$COMROOT/$NET/$model_ver/$RUN.$PDY`   
+`COMOUT`: com directory for current model's output data, typically, `$COMROOT/$NET/$model_ver/$RUN.$PDY`     
+`COMINgfs`: incoming data from GFS   
+`COMINrap`: incoming data from RAP    
+`KEEPDATA`: specify whether or not whether or not the working directory should be kept upon successful job completion.   
+
+
+
+
+
+
+
+
+
+
+
+
