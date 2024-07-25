@@ -31,9 +31,13 @@ We try to understand these variables from our perspective. Correct us if not rig
     
 `KEEPDATA`: specify whether or not whether or not the working directory should be kept upon successful job completion.   
 
-
-
-
+#### 3.2 rrfs-workflow standard variables:
+`EXPDIR`:  The experiment directory which contains `rrfs.xml`, `exp.setup` and a `config/` directory   
+`VERSION`:  The system version number    
+`MACHINE`:  The machine name, such as `jet``hera`, `orion`, `hercules`, all in lower cases    
+`TAG`:  Right now, it is only used as a prefix to slurm job names.   
+`CDATE`:  Current cycle in `YYYYMMDDHH` format   
+`OBSINprepbufr`: the location of incoming prepbufr files   
 
 
 
