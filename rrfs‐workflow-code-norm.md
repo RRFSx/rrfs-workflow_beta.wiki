@@ -2,7 +2,7 @@
    
 2. Think big. The workflow will include complicated DA logics, different domains/resolutions (such as CONUS vs NA, 3km vs 12km, etc), spinup and prod cycles, ensemble components, air quality components, RTMA applications, etc.
 3. The core of the workflow will only consider the NCO naming convention for all existing operational products (such as gfs grib2 files, etc). However, the workflow will provide link scripts to use hard or soft links to convert users' specific naming conventions to match the NCO standard.
-4. Reduce the Python library dependencies as much as possible for the workflow (excluding the scripts/ or ush/ part)
+4. Reduce the Python library dependencies as much as possible for the workflow.
 5. It is recommended to use only BASH or Python for scripting.  
 Every script file (bash or python) should be set as executable and can run from the command line directly as `./myscript.sh` or `./myscript.py`   
 so add the following shebang to the first line of the script files:   
@@ -11,13 +11,21 @@ the above is preferred, but `#!/bin/bash` is also acceptable.
 or      
 `#!/usr/bin/env python`      
 6. One can source other bash files to set relevant environment variables at the beginning of a J-job or ex-script
-7. Put these four lines in a J-job script at the beginning:  
+7. Put these following three lines in a J-job script at the beginning:  
 ```
+declare -rx PS4='+ $(basename ${BASH_SOURCE[0]:-${FUNCNAME[0]:-"Unknown"}})[${LINENO}]${id}: '
 set -x
-export PS4='+ $SECONDS + '
 date
 ```
-This is to return the number of seconds since the shell was started when running in debugging mode  
+This will show information about which line of which script file generates the output, as follows:
+```
++ JRRFS_IC[31]: export pgmout=/lfs5/BMC/wrfruc/gge/nco/stmp/conus12km/1.0.1/rrfs.20240527/00/ic/OUTPUT.ic
++ JRRFS_IC[31]: pgmout=/lfs5/BMC/wrfruc/gge/nco/stmp/conus12km/1.0.1/rrfs.20240527/00/ic/OUTPUT.ic
++ JRRFS_IC[32]: /mnt/lfs5/BMC/wrfruc/gge/rrfs2/scripts/exrrfs_ic.sh
++ exrrfs_ic.sh[4]: cpreq='ln -snf'
++ exrrfs_ic.sh[5]: prefix=GFS
++ exrrfs_ic.sh[6]: cd /lfs5/BMC/wrfruc/gge/nco/stmp/conus12km/1.0.1/rrfs.20240527/00/ic
+```
     
 8. Use `source` instead of a dot for better readability. (There is no difference between source and dot in BASH)  
     
