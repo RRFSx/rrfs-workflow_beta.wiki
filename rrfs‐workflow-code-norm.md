@@ -141,7 +141,7 @@ if (( 10#$num1 >= 10#num2 )); then
 `if [[ -z ${cycles} ]]; then`  # this is not right.             
 `if [[ -z "${cycles}" ]]; then`  # this is correct
 
-36. Any file/directory preparation work or postprocessing work should be done in an ex-script or ush-script, not in a Python script. Python scripts should NOT be used to link files, copy files, create directories, etc. Python scripts are only used to complete a function which is almost impossible in BASH. Python scripts accept an input (a variable or an input namelist) from BASH scripts and generate outputs for BASH scripts to continue.
+36. Any file/directory preparation work or postprocessing work should be done in an ex-script or ush-script, not in a Python script. Python scripts should NOT be used to replace anything that can be easily done in BASH, such as linking files, copying files, creating directories, etc. Python scripts are only used to complete a function which is almost impossible in BASH. Python scripts accept an input (a variable or an input namelist) from BASH scripts and generate outputs for BASH scripts to continue.
 
 
 
