@@ -137,7 +137,7 @@ if (( 10#$num1 < 10#num2 )); then
 if (( 10#$num1 >= 10#num2 )); then
 ```
 
-35.  Test whether a variable is empty:
+35.  Test whether a variable is empty:   
 `if [[ -z ${cycles} ]]; then`  # this is not right.             
 `if [[ -z "${cycles}" ]]; then`  # this is correct
 
