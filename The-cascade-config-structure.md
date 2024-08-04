@@ -2,7 +2,7 @@
 Use a cascade structure to separate concerns so that a task/job only defines required environmental variables in runtime
 
 ### config.* file sourcing order in runtime
-`   exp.setup -> config.${MACHINE} -> config.base -> [config.${task_id}]`
+`   exp.setup -> [config.ens if do_ensemble] -> config.${MACHINE} -> config.base -> [config.${task_id}]`
 
 ### resources/config.* file sourcing order in setup_xml.py
 `   config.${MACHINE} -> config.base -> [config.realtime if it is a realtime run]`   
