@@ -2,7 +2,8 @@
 **The word `community` on this page refers to anyone outside the NCO production machine, including anyone running experiments on NOAA RDHPCS.**
 
 ### 1. exp.setup
-This file is NOT to customize exp settings. It is to facilitate the setup of an experiment. It helps users create an EXPDIR following the same set of standards and smartly set CYCLEDEFs based on whether it is real-time or retro-run. Users may skip the `setup_exp.py` step if they want to manually edit an exp.setup file but this is not recommended.
+The top level of variable setting. Users can preempt some settings here.  
+NOTE: all variables only needed in the workflow setup step and NOT needed in runtime will be dropped in the final copy of exp.setup under expdir.
 
 ### 3. Standard variables
 #### 3.1 The [NCO standards](https://www.nco.ncep.noaa.gov/idsb/implementation_standards/ImplementationStandards.v11.0.0.pdf) has defined a set of variables. We should not change the meaning and usage of these variables and should not create new variables for anything covered by the NCO standard variables.
