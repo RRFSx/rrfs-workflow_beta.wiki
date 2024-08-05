@@ -1,22 +1,26 @@
 ```
 bumploc/
    conus12km-401km11levels/
-   hrrrv5-401km11levles/
+   conus3km-401km11levles/
+   atl12km-401km11levles/
 ```
 ```
 graphinfo/
-   conus12km_mpas.graph.info.part.*
-   hrrrv5_mpas.graph.info.part.*
+   conus12km.graph.info.part.*
+   conus3km.graph.info.part.*
+   atl12km.graph.info.part.*
 ```
 ```
 meshes/
    conus12km.*.nc
-   hrrrv5.*.nc
+   conus3km.*.nc
+   atl12km.*.nc
 ```
 ```
 mpassit/
    conus12km
-   hrrrv5
+   conus3km
+   atl12km
 ```
 ```
 physics/
