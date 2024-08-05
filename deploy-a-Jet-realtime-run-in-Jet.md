@@ -13,7 +13,7 @@ crontab -e # comment out the old version of the rrfs realtime run
 cd 1.0.1/workflow
 cp exp/exp.jet_conus3km exp.setup 
 # Modify exp.setup, set variables, such as VERSION, etc as eeded. Use exp.jet_conus12km or exp.jet_hrrrv5
-./setup_exp.py exp/exp.setup_jet_rt # answer y if asked whether to generate an XML
+./setup_exp.py
 crontab -e # make sure the new version of the rrfs realtime run is active in the crontab
 ```
 
