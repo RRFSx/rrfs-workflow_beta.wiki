@@ -10,4 +10,4 @@
 
 [fix file management policy](fix-file-management-policy)
 
-[workflow variables explained and exp.setup](workflow-variables-explained-and-exp.setup)
+[tip, workflow variables, files and more](tips,-workflow-variables,-files-and-more)
