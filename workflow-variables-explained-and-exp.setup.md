@@ -5,10 +5,10 @@
 The top level of variable setting. Users can preempt some settings here.  
 NOTE: all variables only needed in the workflow setup step and NOT needed in runtime will be dropped in the final copy of exp.setup under expdir.
 
-### 3. Standard variables
-#### 3.1 The [NCO standards](https://www.nco.ncep.noaa.gov/idsb/implementation_standards/ImplementationStandards.v11.0.0.pdf) has defined a set of variables. We should not change the meaning and usage of these variables and should not create new variables for anything covered by the NCO standard variables.
+### 2. Standard variables
+#### 2.1 The [NCO standards](https://www.nco.ncep.noaa.gov/idsb/implementation_standards/ImplementationStandards.v11.0.0.pdf) has defined a set of variables. We should not change the meaning and usage of these variables and should not create new variables for anything covered by the NCO standard variables.
 
-#### 3.2 NCO variables relevant to our non-NCO users:  
+#### 2.2 NCO variables relevant to our non-NCO users:  
 We try to understand these variables from our perspective. Correct us if not right  
     
 `NET`: different domain, grid configurations of a model, such as conus12km, conus3km, atl12km, rrfs_a, rrfs_b, etc. `NET` is fixed but we have a few choices when setting up an experiment    
@@ -33,7 +33,7 @@ We try to understand these variables from our perspective. Correct us if not rig
     
 `KEEPDATA`: specify whether or not whether or not the working directory should be kept upon successful job completion.   
 
-#### 3.2 rrfs-workflow standard variables:
+#### 2.3 rrfs-workflow standard variables:
 `EXPDIR`:  The experiment directory which contains `rrfs.xml`, `exp.setup` and a `config/` directory   
 `VERSION`:  The system version number    
 `MACHINE`:  The machine name, such as `jet``hera`, `orion`, `hercules`, all in lower cases    
@@ -42,8 +42,9 @@ We try to understand these variables from our perspective. Correct us if not rig
 `OBSINprepbufr`: the location of incoming prepbufr files   
 `ENS_INDEX`: the ensemble index of a task. If this variable exists in runtime, it means this run is for one of the ensembles.
 
-
-
+### 3. tips
+#### 3.1 `export FCST_ONLY=${FCST_ONLY:-false}`
+If `FCST`_ONLY is exported before this line, it will take the predefined values; otherwise, it will take a default value of `false`.    
 
 
 
