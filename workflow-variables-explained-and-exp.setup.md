@@ -46,7 +46,19 @@ We try to understand these variables from our perspective. Correct us if not rig
 #### 3.1 `export FCST_ONLY=${FCST_ONLY:-false}`
 If `FCST`_ONLY is exported before this line, it will take the predefined values; otherwise, it will take a default value of `false`.    
 
-
-
+#### 3.2 Get `PDY` or `cyc` for `CDATE` 
+```
+CDATE="2024052700"
+PDY=${CDATE:0:8}  # eg: 20240527
+cyc=${CDATE:8:2}  # eg: 00
+```
+#### 3.3 Find previous or next few cycles - `NDATE`
+`NDATE` should be used if one wants to find the previous or next few cycles. This is more robust than coding a `date` script.  
+```
+module use /PATH_TO_RDASApp/modulefiles  #replace PATH_TO_RDASApp with your actual path
+module load RDAS/jet.intel  (or hear.intel)
+${NDATE} 003 2024052700  # result: 2024052703
+${NDATE} -003 2024052700 # result: 2024052621
+```
 
 
