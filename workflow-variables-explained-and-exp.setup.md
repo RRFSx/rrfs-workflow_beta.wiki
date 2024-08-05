@@ -53,7 +53,7 @@ PDY=${CDATE:0:8}  # eg: 20240527
 cyc=${CDATE:8:2}  # eg: 00
 ```
 #### 3.3 Find previous or next few cycles - `NDATE`
-`NDATE` should be used if one wants to find the previous or next few cycles. This is more robust than coding a `date` script.  
+`NDATE` should be used if one wants to find the previous or next few cycles. This is more robust than coding a `date` script individually.  
 ```
 module use /PATH_TO_RDASApp/modulefiles  #replace PATH_TO_RDASApp with your actual path
 module load RDAS/jet.intel  (or hear.intel)
