@@ -11,3 +11,5 @@
 [fix file management policy](fix-file-management-policy)
 
 [tip, workflow variables, files and more](tips,-workflow-variables,-files-and-more)
+
+[coordinating-the-operation-part-and-the-develop-part](coordinating-the-operation-part-and-the-develop-part)
