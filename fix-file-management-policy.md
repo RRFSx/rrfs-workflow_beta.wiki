@@ -11,7 +11,7 @@ Synchronization from Jet to other HPCs may be done every week automatically (or 
 FIX_RRFS Locations at different HPCs:   
 * **Jet**: /lfs5/BMC/nrtrr/FIX_RRFS2  
 * **Hera**: /scratch2/BMC/rtrr/FIX_RRFS2  
-* **Orion**: /work/noaa/rtrr/FIX_RRFS2
+* **Orion**: /work/noaa/zrtrr/FIX_RRFS2
 
 The "init.sh" script under rrfs-workflow/ush will create correct links based on the current HPC platform.      
    * The build step will run "init.sh" automatically.
