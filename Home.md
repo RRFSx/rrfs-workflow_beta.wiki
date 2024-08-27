@@ -3,6 +3,8 @@
 [**rrfs‐workflow code norm**](rrfs‐workflow-code-norm)          
       
 [deploy a realtime run in Jet](https://github.com/rrfs2/rrfs-workflow/wiki/deploy-a-Jet-realtime-run-in-Jet)
+
+[How to use a handy rocoto tool to check the running status of realtime or retro experiments?](https://github.com/rrfs2/qrocoto/wiki/qrocoto)
     
 [fix/ directory structure](fix-directory-structure)
 
