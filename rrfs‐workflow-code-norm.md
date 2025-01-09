@@ -1,3 +1,5 @@
+We have adopted the [Google style guide](https://google.github.io/styleguide/shellguide.html) for shell scripts and [PEP-8](https://peps.python.org/pep-0008/) for python. Python code should additionally have docstrings following [numpy style](https://numpydoc.readthedocs.io/en/latest/format.html#docstring-standard).
+
 1. Adopt the [NCO standards](https://www.nco.ncep.noaa.gov/idsb/implementation_standards/ImplementationStandards.v11.0.0.pdf).The following rules are mostly based on the NCO standards. 
    
 2. Think big. The workflow will include complicated DA logics, different domains/resolutions (such as CONUS vs NA, 3km vs 12km, etc), spinup and prod cycles, ensemble components, air quality components, RTMA applications, etc.
